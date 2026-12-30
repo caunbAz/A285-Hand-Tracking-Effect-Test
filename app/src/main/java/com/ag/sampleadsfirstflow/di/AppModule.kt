@@ -2,8 +2,13 @@ package com.ag.sampleadsfirstflow.di
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.ag.sampleadsfirstflow.creation.CreationRepository
+import com.ag.sampleadsfirstflow.effect.audio.MusicCatalog
+import com.ag.sampleadsfirstflow.effect.gl.EffectThumbnails
+import com.ag.sampleadsfirstflow.effect.model.StickerCatalog
 import com.ag.sampleadsfirstflow.utils.PreferenceHelper
 import org.koin.android.ext.koin.androidApplication
+import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 
 val appModule = module {
@@ -14,4 +19,8 @@ val appModule = module {
         )
     }
     single { PreferenceHelper(get()) }
+    single { CreationRepository(androidContext()) }
+    single { StickerCatalog(androidContext()) }
+    single { MusicCatalog(androidContext()) }
+    single { EffectThumbnails(androidContext()) }
 }

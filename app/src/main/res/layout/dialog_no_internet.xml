@@ -16,7 +16,7 @@
             android:layout_width="@dimen/_48sdp"
             android:layout_height="@dimen/_48sdp"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_no_internet" />
+            android:src="@drawable/ic_no_internet_neon" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -24,9 +24,9 @@
             android:layout_marginTop="@dimen/_14sdp"
             android:gravity="center"
             android:text="@string/no_internet"
-            android:textColor="@color/color_1D2129"
-            android:textSize="@dimen/_16ssp"
-            android:textStyle="bold" />
+            android:textColor="@color/white"
+            android:fontFamily="@font/baloo_regular"
+            android:textSize="@dimen/_16ssp" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -34,7 +34,7 @@
             android:layout_marginTop="@dimen/_6sdp"
             android:gravity="center"
             android:text="@string/no_internet_message"
-            android:textColor="@color/color_86909C"
+            android:textColor="@color/text_on_dark_secondary"
             android:textSize="@dimen/_12ssp" />
 
         <TextView
@@ -42,14 +42,14 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/_38sdp"
             android:layout_marginTop="@dimen/_20sdp"
-            android:background="@drawable/bg_button_gradient"
+            android:background="@drawable/bg_button_primary"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
             android:gravity="center"
-            android:text="@string/go_to_settings"
+            android:text="@string/try_again_action"
             android:textColor="@color/white"
-            android:textSize="@dimen/_13ssp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/baloo_regular"
+            android:textSize="@dimen/_13ssp" />
     </LinearLayout>
 </FrameLayout>

@@ -7,6 +7,16 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="true" />
+
     <application
         android:name=".MyApplication"
         android:allowBackup="false"
@@ -195,6 +205,16 @@
             android:screenOrientation="portrait"
             android:showOnLockScreen="true"
             tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+
+        <provider
+            android:name=".creation.CreationFileProvider"
+            android:authorities="${applicationId}.creation.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/creation_file_paths" />
+        </provider>
 
         <receiver
             android:name=".notification.NotifyLockScreenReceiver"

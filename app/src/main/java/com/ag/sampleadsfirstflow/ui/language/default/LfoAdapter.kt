@@ -80,9 +80,9 @@ class LfoAdapter : ListAdapter<LanguageItem, LfoAdapter.LanguageViewHolder>(
             }
             binding.llItemLanguage.setBackgroundResource(
                 if (item.isChoose) {
-                    R.drawable.bg_radius_12_outline
+                    R.drawable.bg_language_item_selected
                 } else {
-                    R.drawable.bg_radius_12
+                    R.drawable.bg_language_item
                 }
             )
             updateTutorialLanguage(item)
@@ -92,9 +92,9 @@ class LfoAdapter : ListAdapter<LanguageItem, LfoAdapter.LanguageViewHolder>(
             binding.imgItemSelect.isSelected = selected
             binding.llItemLanguage.setBackgroundResource(
                 if (selected) {
-                    R.drawable.bg_radius_12_outline
+                    R.drawable.bg_language_item_selected
                 } else {
-                    R.drawable.bg_radius_12
+                    R.drawable.bg_language_item
                 }
             )
         }

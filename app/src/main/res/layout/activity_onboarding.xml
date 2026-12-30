@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/black"
     tools:context=".ui.onboarding.OnboardingActivity">
 
     <androidx.viewpager2.widget.ViewPager2
@@ -20,12 +21,26 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/_12sdp"
         android:layout_marginBottom="@dimen/_6sdp"
-        android:textColor="@color/black"
+        android:fontFamily="@font/baloo_regular"
+        android:textAlignment="center"
+        android:textColor="@color/white"
         android:textSize="@dimen/_16ssp"
-        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/tvMessage"
+        tools:text="@string/title_onboarding_1" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvMessage"
+        style="@style/Text_400"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_12sdp"
+        android:layout_marginBottom="@dimen/_3sdp"
+        android:minLines="2"
+        android:textAlignment="center"
+        android:textColor="@color/text_on_dark_secondary"
+        android:textSize="@dimen/_11ssp"
         app:layout_constraintBottom_toTopOf="@id/llTabLayout"
-        tools:maxLines="2"
-        tools:text="@tools:sample/lorem/random" />
+        tools:text="@string/message_onboarding_1" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/llTabLayout"
@@ -38,16 +53,16 @@
 
         <com.ag.sampleadsfirstflow.utils.view.IndicatorView
             android:id="@+id/indicatorView"
-            android:layout_width="@dimen/_50sdp"
-            android:layout_height="@dimen/_7sdp"
-            app:active_color="@color/primary"
-            app:default_color="@color/color_E5E6EB"
+            android:layout_width="80dp"
+            android:layout_height="8dp"
+            android:layout_marginStart="@dimen/_12sdp"
+            app:active_color="@color/onboarding_action"
+            app:default_color="@color/indicator_idle"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:max_count="4"
-            app:spacing="@dimen/_7sdp" />
+            app:spacing="8dp" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvNext"
@@ -58,8 +73,11 @@
             android:paddingHorizontal="@dimen/_6sdp"
             android:paddingVertical="@dimen/_3sdp"
             android:text="@string/next"
-            android:textColor="@color/text_secondary"
-            android:textSize="@dimen/_11ssp"
+            android:minWidth="48dp"
+            android:minHeight="48dp"
+            android:gravity="center"
+            android:textColor="@color/onboarding_action"
+            android:textSize="@dimen/_13ssp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />

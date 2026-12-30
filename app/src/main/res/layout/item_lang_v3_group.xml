@@ -41,7 +41,7 @@
                 android:layout_marginHorizontal="@dimen/_10sdp"
                 android:layout_weight="1"
                 android:textAlignment="viewStart"
-                android:textColor="@color/color_1D2129"
+                android:textColor="@color/white"
                 android:textSize="@dimen/_13ssp"
                 tools:text="Portuguese" />
 

@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.gmsGoogleServices) apply false
     alias(libs.plugins.firebaseCrashlytics) apply false
     id("com.google.devtools.ksp") version "2.3.9" apply false
+    alias(libs.plugins.compose.compiler) apply false
     alias(libs.plugins.serialization) apply false
     alias(libs.plugins.tripletPlay) apply false
 }

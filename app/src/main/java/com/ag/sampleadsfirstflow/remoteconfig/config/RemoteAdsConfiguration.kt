@@ -193,8 +193,13 @@ class RemoteAdsConfiguration private constructor() : BaseRemoteConfiguration() {
 
     val canRequestAds: Boolean get() = runCatching { canRequestAdsProvider() }.getOrDefault(false)
 
-    /** Every ad config goes through this, so no ad is requested without valid consent. */
-    val isAdsEnable: Boolean get() = AdsEnable.get() && canRequestAds
+    /**
+     * Every ad config goes through this, so no ad is requested without valid consent.
+     *
+     * Ads are switched off by hand for now. To turn them back on, restore
+     * `get() = AdsEnable.get() && canRequestAds`.
+     */
+    val isAdsEnable: Boolean get() = false
     val metaCtrLow: Boolean get() = MetaCtrLow.get()
 
 

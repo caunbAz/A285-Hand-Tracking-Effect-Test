@@ -29,3 +29,10 @@
 -keep class com.bytedance.** { *; }
 -keep class com.pgl.** { *; }
 -dontwarn com.bytedance.**
+
+# MediaPipe tasks: native code looks these classes up by name.
+-keep class com.google.mediapipe.** { *; }
+-keep class com.google.protobuf.** { *; }
+-dontwarn com.google.mediapipe.**
+-dontwarn com.google.auto.value.**
+-dontwarn javax.lang.model.**

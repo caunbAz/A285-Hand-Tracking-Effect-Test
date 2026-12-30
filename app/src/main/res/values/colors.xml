@@ -4,7 +4,7 @@
     <color name="white">#FFFFFFFF</color>
     <color name="white_24">#3DFFFFFF</color>
     <color name="transparent">#00000000</color>
-    <color name="primary">#2F54EB</color>
+    <color name="primary">#2EC4F0</color>
     <color name="text_secondary">#993C3C43</color>
     <color name="background_secondary">#F2F2F7</color>
     <color name="color_E5E6EB">#E5E6EB</color>
@@ -35,4 +35,12 @@
     <color name="color_ad_headline">#FFFFFF</color>
     <color name="color_text_ad_call_action">#000000</color>
 
+    <color name="surface_language">#33373A</color>
+    <color name="text_on_dark_secondary">#B0B8BC</color>
+    <color name="text_on_dark_muted">#7C8A97</color>
+    <color name="accent_dark">#0779A8</color>
+    <color name="onboarding_action">#2196F3</color>
+    <color name="indicator_idle">#E9F9FE</color>
+    <color name="splash_background">#0D0A2D</color>
+    <color name="app_background">#050B1F</color>
 </resources>

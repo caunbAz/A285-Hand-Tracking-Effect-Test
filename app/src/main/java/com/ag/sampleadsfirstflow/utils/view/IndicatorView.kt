@@ -5,7 +5,6 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.View
-import android.view.ViewTreeObserver
 import androidx.core.content.ContextCompat
 import com.ag.sampleadsfirstflow.R
 
@@ -13,12 +12,10 @@ class IndicatorView(context: Context, attrs: AttributeSet) : View(context, attrs
     private var indicatorCount = 5
     private var indicatorSpacing = 20f
     private var indicatorRadius = 20f
-    private var indicatorWidth = 0f
     private var indicatorActive = 0
     private var indicatorScale = 1
-    private var indicatorPoint = mutableListOf<Float>()
-    private var paintDefault = Paint()
-    private var paintActive = Paint()
+    private var paintDefault = Paint(Paint.ANTI_ALIAS_FLAG)
+    private var paintActive = Paint(Paint.ANTI_ALIAS_FLAG)
 
     init {
         val typedArray =
@@ -43,46 +40,20 @@ class IndicatorView(context: Context, attrs: AttributeSet) : View(context, attrs
         } finally {
             typedArray.recycle()
         }
-
-        val viewTreeObserver = viewTreeObserver
-        if (viewTreeObserver.isAlive) {
-            viewTreeObserver.addOnGlobalLayoutListener(object :
-                ViewTreeObserver.OnGlobalLayoutListener {
-                override fun onGlobalLayout() {
-                    if (width > 0 && height > 0) {
-                        getViewTreeObserver().removeOnGlobalLayoutListener(this)
-                        indicatorWidth = height.toFloat()
-                        if (indicatorCount > 1) {
-                            indicatorPoint.add(0f)
-                            for (i in 1 until indicatorCount) {
-                                indicatorPoint.add((indicatorSpacing + indicatorWidth) * i)
-                            }
-                        }
-                        if (resources.configuration.layoutDirection == LAYOUT_DIRECTION_RTL) {
-                            indicatorPoint.reverse()
-                        }
-                    }
-                }
-            })
-        }
     }
 
+    /** Dots in a row; the active one is stretched into a pill three dots wide. */
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        if (indicatorCount > 0 && indicatorPoint.size > 0) {
-            for (i in 0 until indicatorCount) {
-                val paint = if (i == indicatorActive * indicatorScale) {
-                    paintActive
-                } else {
-                    paintDefault
-                }
-                canvas.drawCircle(
-                    indicatorPoint[i] + indicatorWidth / 2,
-                    height.toFloat() / 2,
-                    indicatorWidth / 2,
-                    paint
-                )
-            }
+        val dot = height.toFloat()
+        val isRtl = resources.configuration.layoutDirection == LAYOUT_DIRECTION_RTL
+        var start = 0f
+        for (i in 0 until indicatorCount) {
+            val isActive = i == indicatorActive * indicatorScale
+            val length = if (isActive) dot * ACTIVE_LENGTH else dot
+            val left = if (isRtl) width - start - length else start
+            canvas.drawRoundRect(left, 0f, left + length, dot, dot / 2, dot / 2, if (isActive) paintActive else paintDefault)
+            start += length + indicatorSpacing
         }
     }
 
@@ -119,5 +90,9 @@ class IndicatorView(context: Context, attrs: AttributeSet) : View(context, attrs
     fun setIndicatorSpacing(spacing: Float) {
         this.indicatorSpacing = spacing
         invalidate()
+    }
+
+    private companion object {
+        const val ACTIVE_LENGTH = 3
     }
 }

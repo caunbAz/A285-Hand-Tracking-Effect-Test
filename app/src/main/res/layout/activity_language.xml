@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/black"
     tools:context=".ui.language.default.LanguageActivity">
 
     <LinearLayout
@@ -22,9 +22,10 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_12sdp"
             android:layout_weight="1"
-            android:text="@string/language"
-            android:textColor="@color/black"
-            android:textSize="@dimen/_14sdp" />
+            android:fontFamily="@font/baloo_regular"
+            android:text="@string/select_language"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_15ssp" />
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/btnDone"
@@ -71,7 +72,7 @@
             android:max="100"
             app:indicatorColor="@color/primary"
             app:layout_marginBaseline="@dimen/_2sdp"
-            app:trackColor="@color/whiteBlur"
+            app:trackColor="@color/white_24"
             app:trackThickness="@dimen/_4sdp"
             tools:progress="50" />
 
@@ -83,7 +84,7 @@
             android:paddingHorizontal="@dimen/_12sdp"
             android:text="@string/loading_language_data"
             android:textAlignment="center"
-            android:textColor="@color/primary"
+            android:textColor="@color/white"
             android:textSize="@dimen/_12sdp"
             app:layout_constraintTop_toBottomOf="@id/progressIndicator" />
     </LinearLayout>
@@ -103,7 +104,7 @@
         android:id="@+id/clDownloadLanguage"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:background="@color/white"
+        android:background="@color/black"
         app:layout_constraintBottom_toTopOf="@id/flNativeAd"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -116,7 +117,7 @@
             android:fontFamily="@font/roboto_700"
             android:text="@string/downloading_language"
             android:textAlignment="center"
-            android:textColor="@color/black"
+            android:textColor="@color/white"
             android:textSize="@dimen/_12sdp"
             app:layout_constraintBottom_toTopOf="@+id/appCompatImageView"
             app:layout_constraintEnd_toEndOf="@+id/appCompatImageView"
@@ -127,7 +128,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:adjustViewBounds="true"
-            android:src="@drawable/img_download_language"
+            android:src="@drawable/img_language_globe"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -142,7 +143,7 @@
             android:fontFamily="@font/roboto_400"
             android:text="@string/personalizing_your_experience_to_match_your_world"
             android:textAlignment="center"
-            android:textColor="@color/black"
+            android:textColor="@color/white"
             android:textSize="@dimen/_12sdp"
             app:layout_constraintEnd_toEndOf="@+id/appCompatImageView"
             app:layout_constraintStart_toStartOf="@+id/appCompatImageView"
@@ -160,7 +161,7 @@
             app:layout_constraintTop_toBottomOf="@+id/textView5"
             app:layout_constraintWidth_percent="0.66"
             app:layout_marginBaseline="@dimen/_2sdp"
-            app:trackColor="@color/whiteBlur"
+            app:trackColor="@color/white_24"
             app:trackThickness="@dimen/_4sdp" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

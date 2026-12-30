@@ -5,21 +5,30 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/img_background_splash"
+    android:background="@color/splash_background"
     tools:context=".ui.splash.SplashActivity">
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/imgBackground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_splash" />
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/imgIconApp"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:src="@mipmap/ic_launcher_round"
+        android:importantForAccessibility="no"
+        android:src="@drawable/img_logo"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintDimensionRatio="360:174"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.35"
-        app:layout_constraintWidth_percent="0.25" />
+        app:layout_constraintWidth_percent="0.55" />
 
     <androidx.appcompat.widget.AppCompatTextView
         style="@style/Text_600"
@@ -29,8 +38,8 @@
         android:layout_marginTop="@dimen/_16sdp"
         android:text="@string/app_name"
         android:textAlignment="center"
-        android:textAllCaps="true"
-        android:textSize="@dimen/_16ssp"
+        android:textSize="@dimen/_18ssp"
+        android:textStyle="bold"
         app:layout_constraintTop_toBottomOf="@id/imgIconApp" />
 
     <androidx.appcompat.widget.AppCompatTextView
@@ -58,7 +67,8 @@
         app:layout_constraintWidth_percent="0.66"
         app:layout_marginBaseline="@dimen/_2sdp"
         app:trackColor="@color/white_24"
-        app:trackThickness="@dimen/_4sdp" />
+        app:trackCornerRadius="@dimen/_2sdp"
+        app:trackThickness="@dimen/_3sdp" />
 
     <FrameLayout
         android:id="@+id/flNativeAd"

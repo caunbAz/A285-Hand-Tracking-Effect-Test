@@ -12,8 +12,7 @@
         android:id="@+id/llItemLanguage"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/bg_radius_12"
-        android:backgroundTint="@color/color_F2F2F7"
+        android:background="@drawable/bg_language_item"
         android:gravity="center"
         android:orientation="horizontal"
         android:paddingHorizontal="@dimen/_12sdp"
@@ -34,7 +33,7 @@
             android:layout_weight="1"
             android:textAlignment="viewStart"
             android:textSize="@dimen/_11ssp"
-            android:textColor="@color/black"
+            android:textColor="@color/white"
             tools:text="English" />
 
         <androidx.appcompat.widget.AppCompatImageView

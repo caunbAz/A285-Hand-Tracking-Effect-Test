@@ -54,7 +54,7 @@ class OnboardingFragment : BaseFragment<FragmentOnboardingBinding>() {
         when (position) {
             0 -> {
                 Glide.with(getContextF())
-                    .load(R.drawable.img_onboarding_1)
+                    .load(R.drawable.img_onb_1)
                     .into(binding.imgOnbBackground)
                 if (!viewModel.isPreloadNativeFull && IsSkipControl.isSkip()) {
                     viewModel.isPreloadNativeFull = true
@@ -67,20 +67,20 @@ class OnboardingFragment : BaseFragment<FragmentOnboardingBinding>() {
 
             1 -> {
                 Glide.with(getContextF())
-                    .load(R.drawable.img_onboarding_2)
+                    .load(R.drawable.img_onb_2)
                     .into(binding.imgOnbBackground)
             }
 
             2 -> {
                 Glide.with(getContextF())
-                    .load(R.drawable.img_onboarding_3)
+                    .load(R.drawable.img_onb_3)
                     .into(binding.imgOnbBackground)
 
             }
 
             else -> {
                 Glide.with(getContextF())
-                    .load(R.drawable.img_onboarding_4)
+                    .load(R.drawable.img_onb_4)
                     .into(binding.imgOnbBackground)
                 activity?.let {
                     InterstitialAdManager.loadInterOnboarding(it)

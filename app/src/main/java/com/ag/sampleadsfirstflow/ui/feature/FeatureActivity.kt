@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
-import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.ag.sampleadsfirstflow.ads.interstitial.InterstitialAdManager
 
 import com.ag.sampleadsfirstflow.base.BaseActivity
@@ -12,10 +12,7 @@ import com.ag.sampleadsfirstflow.databinding.ActivityFeatureBinding
 import com.ag.sampleadsfirstflow.model.FeatureScreenType
 import com.ag.sampleadsfirstflow.ui.home.MainActivity
 import com.ag.sampleadsfirstflow.utils.Resources
-import com.ag.sampleadsfirstflow.utils.extensions.gone
 import com.ag.sampleadsfirstflow.utils.extensions.parcelable
-import com.ag.sampleadsfirstflow.utils.extensions.visible
-import com.ag.sampleadsfirstflow.utils.view.GridSpacingItemDecoration
 import com.intuit.sdp.R
 
 abstract class FeatureActivity : BaseActivity<ActivityFeatureBinding>() {
@@ -55,25 +52,19 @@ abstract class FeatureActivity : BaseActivity<ActivityFeatureBinding>() {
 
     override fun updateUI(savedInstanceState: Bundle?) {
         initListener()
-        binding.rcvFeature.layoutManager = GridLayoutManager(this, 3).also {
+        binding.rcvFeature.layoutManager = LinearLayoutManager(this).also {
             if (screenType is FeatureScreenType.Feature2) {
                 it.scrollToPositionWithOffset(0, -1 * scrollOffsetY)
             }
         }
         binding.rcvFeature.adapter = featureAdapter
-        binding.rcvFeature.addItemDecoration(
-            GridSpacingItemDecoration(
-                3,
-                resources.getDimensionPixelSize(R.dimen._6sdp)
-            )
-        )
         if (screenType is FeatureScreenType.Feature1) {
             Resources.listFeature.forEach {
                 it.isSelected = false
             }
-            binding.btnDone.gone()
+            binding.btnDone.isEnabled = false
         } else {
-            binding.btnDone.visible()
+            binding.btnDone.isEnabled = true
         }
         featureAdapter.submitList(Resources.listFeature)
     }

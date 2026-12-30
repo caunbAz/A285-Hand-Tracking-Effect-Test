@@ -11,7 +11,7 @@
         style="@style/Text_500"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="@color/black"
+        android:textColor="@color/white"
         android:textSize="@dimen/_11sdp"
         tools:text="All languages" />
 

@@ -9,7 +9,6 @@ import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import com.ads.control.admob.AppOpenManager
@@ -24,10 +23,14 @@ import com.ag.sampleadsfirstflow.base.BaseActivity
 import com.ag.sampleadsfirstflow.databinding.ActivityMainBinding
 import com.ag.sampleadsfirstflow.remoteconfig.analytics.Analytics
 import com.ag.sampleadsfirstflow.remoteconfig.remoteAds
+import com.ag.sampleadsfirstflow.ui.main.CreationViewModel
+import com.ag.sampleadsfirstflow.ui.main.MainScreen
 import com.az.inappupdate.AppUpdate
 import com.az.inappupdate.AppUpdateManager
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class MainActivity : BaseActivity<ActivityMainBinding>() {
+    private val creationViewModel: CreationViewModel by viewModel()
     private var isCheckedUpdate = false
     private val notificationLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission(),
@@ -59,27 +62,25 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         }
     }
 
+    /** The Compose screens draw behind the cutout and inset their own content. */
+    override fun isDisplayCutout(): Boolean = true
+
     override fun inflateBinding(layoutInflater: LayoutInflater): ActivityMainBinding {
         return ActivityMainBinding.inflate(layoutInflater)
     }
 
     override fun updateUI(savedInstanceState: Bundle?) {
         checkUpdate()
-        binding.btnNextScreen.setOnClickListener {
-            InterstitialAdManager.showInterAll(this) {
-                Toast.makeText(this, "Next Screen", Toast.LENGTH_SHORT).show()
-            }
-        }
-        binding.btnReward.setOnClickListener {
-            RewardAdManager.showRewardAll(
-                activity = this,
-                onNextAction = {
-                    Toast.makeText(this, "You have received the reward.", Toast.LENGTH_SHORT).show()
+        binding.composeView.setContent {
+            MainScreen(
+                viewModel = creationViewModel,
+                languageCode = preferenceHelper.languageSelected,
+                onLanguageSelected = { code ->
+                    preferenceHelper.languageSelected = code
+                    recreate()
                 },
-                onAdNotReady = {
-                    Toast.makeText(this, "Ad Not Ready, please wait ad loading", Toast.LENGTH_SHORT).show()
-                    RewardAdManager.loadRewardAll(this)
-                }
+                onEnterFeature = { next -> InterstitialAdManager.showInterAll(this) { next() } },
+                onExit = ::finish,
             )
         }
 

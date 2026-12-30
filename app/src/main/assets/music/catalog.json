@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "songs": [
+    { "id": "neon_pulse", "title": "Neon Pulse (sample)", "file": "neon_pulse.m4a", "durationSec": 30 },
+    { "id": "starlight", "title": "Starlight (sample)", "file": "starlight.m4a", "durationSec": 30 },
+    { "id": "pixel_party", "title": "Pixel Party (sample)", "file": "pixel_party.m4a", "durationSec": 30 }
+  ]
+}

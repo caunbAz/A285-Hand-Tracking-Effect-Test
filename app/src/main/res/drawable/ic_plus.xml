@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+  <group>
+    <clip-path
+        android:pathData="M2,2h20v20h-20z"/>
+    <path
+        android:pathData="M20.001,10H14V3.999C14,2.895 13.105,2 12.001,2C10.897,2 10.002,2.895 10.002,3.999V10H3.999C2.895,10 2,10.895 2,11.999C2,13.103 2.895,13.998 3.999,13.998H10V19.999C10,21.103 10.895,21.998 11.999,21.998C13.103,21.998 13.998,21.103 13.998,19.999V13.998H19.999C21.103,13.998 21.998,13.103 21.998,11.999C21.998,10.895 21.103,10 19.999,10H20.001Z"
+        android:fillColor="#ffffff"/>
+  </group>
+</vector>

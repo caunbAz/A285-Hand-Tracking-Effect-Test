@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">Sample Ads First Flow</string>
+    <string name="app_name" translatable="false">Hand Tracking</string>
     <string name="fb_app_id" translatable="false">1111111111</string>
     <string name="fb_client_token" translatable="false">2222222222222222222222</string>
 
@@ -29,21 +29,28 @@
     <string name="this_action_may_contain_advertising">This action may contain advertising</string>
     <string name="skip">Skip</string>
     <string name="language">Language</string>
+    <string name="select_language">Select Language</string>
+    <string name="apply_language">Apply Language</string>
     <string name="next">Next</string>
     <string name="auto_select_in">Auto select in %1$s s</string>
     <string name="get_started">Get Started</string>
     <string name="swipe_to_next">Swipe to Next</string>
-    <string name="title_onboarding_1">Fast Scan and Recover Lost Data</string>
-    <string name="title_onboarding_2">Safely Recover Lost Photos, Videos, Audios and more</string>
-    <string name="title_onboarding_3">Recover Deleted Messages Instantly</string>
-    <string name="title_onboarding_4">Simply enable notification access, and %s does the rest!</string>
-    <string name="feature_that_fits_your_needs">Feature that fits your needs</string>
-    <string name="loading_language_data">Loading language data....</string>
+    <string name="title_onboarding_1">Frame with Your Hands</string>
+    <string name="message_onboarding_1">Make a frame with your thumbs and index fingers to drop a live effect right inside.</string>
+    <string name="title_onboarding_2">Cast Magic with Your Fingers</string>
+    <string name="message_onboarding_2">Raise, join and flick your fingers to launch a glowing energy orb.</string>
+    <string name="title_onboarding_3">Tiny Friends on Every Finger</string>
+    <string name="message_onboarding_3">Pick up to 5 cute characters and watch them dance on your fingertips.</string>
+    <string name="title_onboarding_4">Record, Add Music &amp; Share</string>
+    <string name="message_onboarding_4">Shoot videos or photos, add your favorite song and save them to your collection.</string>
+    <string name="feature_that_fits_your_needs">What do you want to create?</string>
+    <string name="loading_language_data">Loading language data</string>
     <string name="applying_language">Applying language…</string>
     <string name="changes_applied">Changes applied!</string>
     <string name="loading_ads">Loading ads...</string>
-    <string name="no_internet">No internet connection</string>
-    <string name="no_internet_message">Please check your network and try again.</string>
+    <string name="no_internet">No Internet</string>
+    <string name="no_internet_message">Please check your network settings and try again.</string>
+    <string name="try_again_action">Try Again</string>
     <string name="go_to_settings">Go to Settings</string>
 
     <string name="system_default_language">System Default Language</string>
@@ -52,5 +59,147 @@
     <string name="all_language">All Languages</string>
     <string name="defaults">All Languages</string>
 
+    <!-- Creating with hand effects -->
+    <string name="feature_hand_tracking">Hand Tracking</string>
+    <string name="feature_reverse_effects">Reverse Effects</string>
+    <string name="feature_finger_character">Finger Character</string>
+    <string name="feature_cosmic_vortex">Cosmic Vortex</string>
+    <string name="effect_golden_aura">Golden Aura</string>
+    <string name="effect_flame_palm">Flame Palm</string>
+    <string name="effect_light_burst">Light Burst</string>
+    <string name="effect_star_dust">Star Dust</string>
+    <string name="effect_energy_ring">Energy Ring</string>
+    <string name="effect_spark_trail">Spark Trail</string>
+    <string name="effect_glow_hands">Glow Hands</string>
+    <string name="effect_aurora">Aurora</string>
+    <string name="effect_pulse_wave">Pulse Wave</string>
+    <string name="effect_halo">Halo</string>
+    <string name="effect_comet">Comet</string>
+    <string name="effect_prism">Prism</string>
+    <string name="custom_character">Custom character</string>
+    <string name="character_set">Set %1$s</string>
 
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="done">Done</string>
+    <string name="continue_text">Continue</string>
+    <string name="try_again">Try again</string>
+    <string name="home">Home</string>
+    <string name="collection">Collection</string>
+    <string name="settings">Settings</string>
+    <string name="hero_title">Control it with your hands</string>
+    <string name="hero_message">Wave, pinch or point. No touch needed.</string>
+    <string name="try_it_now">Try it now</string>
+
+    <string name="preview_effect">Preview effect</string>
+    <string name="try_this_effect">Try This Effect</string>
+    <string name="try_named_effect">Try %1$s</string>
+    <string name="opens_camera">Opens camera</string>
+    <string name="preview_label">PREVIEW</string>
+    <string name="guide_frame">Use both hands to frame the effect</string>
+    <string name="guide_finger">Show your hand to put a character on each finger</string>
+    <string name="how_to_cast">How to cast</string>
+    <string name="cast_step_1">Raise one finger</string>
+    <string name="cast_step_2">Add a second finger</string>
+    <string name="cast_step_3">Bring fingers together</string>
+    <string name="cast_step_4">Flick to launch</string>
+    <string name="cast_short_1">One finger</string>
+    <string name="cast_short_2">Two fingers</string>
+    <string name="cast_short_3">Together</string>
+    <string name="cast_short_4">Flick</string>
+    <string name="choose_characters">Choose characters</string>
+    <string name="max_characters">You can choose up to 5 characters</string>
+    <string name="characters_count">%1$d/%2$d</string>
+    <string name="character">Character</string>
+    <string name="category_all">All</string>
+    <string name="category_cartoon">Cartoon</string>
+    <string name="category_travel">Travel</string>
+    <string name="category_food">Food</string>
+    <string name="category_fashion">Fashion</string>
+    <string name="category_sports">Sports</string>
+    <string name="category_music">Music</string>
+    <string name="category_gaming">Gaming</string>
+    <string name="category_nature">Nature</string>
+
+    <string name="camera_access_title">Camera access needed</string>
+    <string name="camera_access_message">Allow camera and microphone access to record with hand effects.</string>
+    <string name="allow_access">Allow access</string>
+    <string name="microphone_title">Allow Access to Microphone</string>
+    <string name="microphone_message">Allow this app to access your microphone to record voice and use voice features.</string>
+    <string name="dont_allow">Don\'t allow</string>
+    <string name="camera_unavailable">The camera could not be opened</string>
+    <string name="recording_failed">The video could not be recorded. Please try again.</string>
+    <string name="recording_too_short">Record for at least 2 seconds</string>
+    <string name="photo_failed">The photo could not be taken. Please try again.</string>
+    <string name="hand_hint">Put your hand in the frame, in good light</string>
+    <string name="add_music">Add Music</string>
+    <string name="microphone">Microphone</string>
+    <string name="duration">Duration</string>
+    <string name="seconds_short">%1$ds</string>
+    <string name="video">Video</string>
+    <string name="photo">Photo</string>
+    <string name="switch_camera">Switch camera</string>
+    <string name="change_effect">Change effect</string>
+    <string name="record">Record</string>
+    <string name="take_photo">Take photo</string>
+    <string name="pause">Pause</string>
+    <string name="play">Play</string>
+    <string name="resume">Resume</string>
+    <string name="finish_recording">Finish recording</string>
+    <string name="rewind_15">Back 15 seconds</string>
+    <string name="forward_15">Forward 15 seconds</string>
+
+    <string name="music">Musics</string>
+    <string name="review">Review</string>
+    <string name="saving_video">Saving your video…</string>
+    <string name="saving_photo">Saving your photo…</string>
+    <string name="exporting">Exporting…</string>
+    <string name="try_again_title">Try Again?</string>
+    <string name="try_again_message">Project will be lost. Do you want to continue?</string>
+    <string name="percent">%1$d%%</string>
+    <string name="save_failed">Could not save. Please check your free storage and try again.</string>
+    <string name="saved_video_title">Saved! Your video is ready</string>
+    <string name="saved_photo_title">Saved! Your photo is ready</string>
+    <string name="export">Export</string>
+    <string name="exported_to">Export to %1$s</string>
+    <string name="export_failed">Export failed. Please try again</string>
+    <string name="share">Share</string>
+    <string name="delete">Delete</string>
+    <string name="try_another_effect">Try another effect</string>
+    <string name="my_work">My work</string>
+    <string name="videos">Videos</string>
+    <string name="photos">Photos</string>
+    <string name="no_video_yet">No video yet</string>
+    <string name="no_photo_yet">No photo yet</string>
+    <string name="empty_collection_message">Create a finger effect and save it to your collection</string>
+    <string name="create_now">Create now</string>
+    <string name="delete_title">Delete this project?</string>
+    <string name="delete_message">Project will be removed from My work. This cannot be undone.</string>
+
+    <string name="rate_app">Rate App</string>
+    <string name="share_app">Share App</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="term_of_service">Term of Service</string>
+    <!-- Fill in both addresses before release; an empty one shows link_not_ready. -->
+    <string name="privacy_policy_url" translatable="false"></string>
+    <string name="term_of_service_url" translatable="false"></string>
+    <string name="link_not_ready">This page is not available yet</string>
+    <string name="rate_thanks_title">Thank you for using the app!</string>
+    <string name="rate_thanks_message">We would appreciate your review!</string>
+    <string name="rate_bad_title">Oh No!</string>
+    <string name="rate_bad_message">We want to know what made you unsatisfied.</string>
+    <string name="rate_best">The best we can get :)</string>
+    <string name="rate_us">Rate Us</string>
+    <string name="star_count">%1$d stars</string>
+    <string name="exit_app">Exit app</string>
+    <string name="exit_message">Do you want to exit the app?</string>
+
+    <string name="question_option_1">Fun hand effect videos</string>
+    <string name="question_option_2">Anime magic &amp; energy clips</string>
+    <string name="question_option_3">Cute finger character videos</string>
+    <string name="question_option_4">Photos with hand effects</string>
+    <string name="question_option_5">Just exploring for fun</string>
 </resources>

@@ -7,13 +7,14 @@ plugins {
     alias(libs.plugins.gmsGoogleServices)
     alias(libs.plugins.firebaseCrashlytics)
     id("kotlin-parcelize")
+    alias(libs.plugins.compose.compiler)
     alias(libs.plugins.serialization)
     alias(libs.plugins.tripletPlay)
 }
 
 android {
     namespace = "com.ag.sampleadsfirstflow"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.ag.sampleadsfirstflow"
@@ -68,8 +69,14 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        compose = true
         buildConfig = true
         resValues = true
+    }
+
+    androidResources {
+        // MediaPipe memory-maps the model, so it must stay uncompressed in the APK.
+        noCompress += "task"
     }
 
     flavorDimensions.add("version")
@@ -133,6 +140,19 @@ dependencies {
     implementation(libs.sdp.android)
     implementation(libs.shimmer)
     implementation(libs.ssp.android)
+
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.compose.foundation)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.camera.core)
+    implementation(libs.androidx.camera.camera2)
+    implementation(libs.androidx.camera.lifecycle)
+    implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.mediapipe.tasks.vision)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

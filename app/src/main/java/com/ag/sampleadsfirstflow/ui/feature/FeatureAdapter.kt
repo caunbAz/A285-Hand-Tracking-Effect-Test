@@ -13,7 +13,7 @@ class FeatureAdapter(
 ) : ListAdapter<FeatureModel, FeatureAdapter.FeatureViewHolder>(
     object : DiffUtil.ItemCallback<FeatureModel>() {
         override fun areItemsTheSame(oldItem: FeatureModel, newItem: FeatureModel): Boolean {
-            return oldItem.packageName == newItem.packageName
+            return oldItem.id == newItem.id
         }
 
         override fun areContentsTheSame(oldItem: FeatureModel, newItem: FeatureModel): Boolean {
@@ -35,12 +35,12 @@ class FeatureAdapter(
     inner class FeatureViewHolder(private val binding: ItemFeatureBinding) :
         RecyclerView.ViewHolder(binding.root) {
         fun bindView(item: FeatureModel) {
-            binding.imgIcon.setImageResource(item.icon)
-            binding.tvTitle.text = item.name
+            binding.tvTitle.setText(item.title)
             binding.ctlContainer.isSelected = item.isSelected
-            itemView.setOnClickListener {
-                item.isSelected = !item.isSelected
-                binding.ctlContainer.isSelected = item.isSelected
+            binding.ctlContainer.setOnClickListener {
+                // One answer at a time: the options are drawn as radio buttons.
+                currentList.forEach { it.isSelected = it === item }
+                notifyItemRangeChanged(0, itemCount)
                 onSelectedItem()
             }
         }

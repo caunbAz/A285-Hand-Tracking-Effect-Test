@@ -129,7 +129,7 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>(){
 
     private fun updateTextNext() {
         if (getCurrentItem() >= listFragment.size - 1) {
-            binding.tvNext.text = getString(R.string.get_started)
+            binding.tvNext.text = getString(R.string.continue_text)
         } else {
             binding.tvNext.text = getString(R.string.next)
         }
@@ -148,18 +148,22 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>(){
         when (indicatorIndex) {
             0 -> {
                 binding.tvTitle.text = getString(R.string.title_onboarding_1)
+                binding.tvMessage.text = getString(R.string.message_onboarding_1)
             }
 
             1 -> {
                 binding.tvTitle.text = getString(R.string.title_onboarding_2)
+                binding.tvMessage.text = getString(R.string.message_onboarding_2)
             }
 
             2 -> {
                 binding.tvTitle.text = getString(R.string.title_onboarding_3)
+                binding.tvMessage.text = getString(R.string.message_onboarding_3)
             }
 
             else -> {
                 binding.tvTitle.text = getString(R.string.title_onboarding_4)
+                binding.tvMessage.text = getString(R.string.message_onboarding_4)
             }
         }
     }
@@ -224,6 +228,7 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>(){
         val currentFragment = listFragment[getCurrentItem()]
         binding.llTabLayout.isVisible = currentFragment.showTabLayout
         binding.tvTitle.isVisible = currentFragment.showTabLayout
+        binding.tvMessage.isVisible = currentFragment.showTabLayout
         if (currentFragment.shouldShowAd()) {
             requestAds()
         } else {

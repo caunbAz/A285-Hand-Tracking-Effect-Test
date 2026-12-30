@@ -5,51 +5,48 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/app_background"
     tools:context=".ui.feature.FeatureActivity">
 
-    <LinearLayout
-        android:id="@+id/llAppBar"
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvQuestion"
         android:layout_width="match_parent"
-        android:layout_height="?actionBarSize"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <androidx.appcompat.widget.AppCompatTextView
-            style="@style/Text_500"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/_12sdp"
-            android:layout_weight="1"
-            android:text="@string/feature_that_fits_your_needs"
-            android:textColor="@color/black"
-            android:textSize="@dimen/_13ssp" />
-
-        <androidx.appcompat.widget.AppCompatImageButton
-            android:id="@+id/btnDone"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/_7sdp"
-            android:background="@color/transparent"
-            android:padding="@dimen/_5sdp"
-            android:src="@drawable/ic_done"
-            android:visibility="gone"
-            tools:visibility="visible" />
-
-    </LinearLayout>
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/baloo_regular"
+        android:paddingHorizontal="@dimen/_14sdp"
+        android:paddingVertical="@dimen/_12sdp"
+        android:text="@string/feature_that_fits_your_needs"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_16ssp"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rcvFeature"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:padding="@dimen/_12sdp"
-        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-        app:layout_constraintBottom_toTopOf="@id/flNativeAd"
-        app:layout_constraintTop_toBottomOf="@id/llAppBar"
-        app:spanCount="3"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toTopOf="@id/btnDone"
+        app:layout_constraintTop_toBottomOf="@id/tvQuestion"
         tools:listitem="@layout/item_feature" />
 
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/btnDone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/_6sdp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="@font/roboto_500"
+        android:gravity="center"
+        android:minWidth="120dp"
+        android:minHeight="48dp"
+        android:text="@string/continue_text"
+        android:textColor="@color/text_question_continue"
+        android:textSize="@dimen/_13ssp"
+        app:layout_constraintBottom_toTopOf="@id/flNativeAd"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <FrameLayout
         android:id="@+id/flNativeAd"

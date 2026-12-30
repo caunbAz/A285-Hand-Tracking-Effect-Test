@@ -484,8 +484,8 @@ private fun BoxScope.Controls(
         Shutter(video, recording, elapsed / (viewModel.durationSeconds * 1000f), onShutter)
         Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) {
             if (idle) {
-                Box(Modifier.size(48.dp).clip(CircleShape).clickable(onClick = onSwitch), contentAlignment = Alignment.Center) {
-                    Icon(painterResource(R.drawable.ic_switch_camera), stringResource(R.string.switch_camera), Modifier.size(40.dp), tint = Color.White)
+                Box(Modifier.size(52.dp).clip(CircleShape).background(Color(0x99071126)).clickable(onClick = onSwitch), contentAlignment = Alignment.Center) {
+                    Icon(painterResource(R.drawable.ic_switch_camera), stringResource(R.string.switch_camera), Modifier.size(34.dp), tint = Color.White)
                 }
             } else if (recording == Recording.PAUSED) {
                 GlossyButton(R.drawable.ic_check, stringResource(R.string.finish_recording), onFinish, size = 56.dp)

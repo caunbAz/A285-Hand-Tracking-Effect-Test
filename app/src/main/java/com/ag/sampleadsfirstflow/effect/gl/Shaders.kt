@@ -94,7 +94,7 @@ vec2 turn(vec2 p, float a) { float s = sin(a), c = cos(a); return vec2(c * p.x -
         return gold + glint * vec3(1.0, 0.85, 0.4) + 0.18 * vec3(1.0, 0.7, 0.2) * sin(length(p) * 40.0 - uTime * 5.0);""",
         // Flame Palm
         """vec2 q = vec2(p.x * 9.0, p.y * 6.0 + uTime * 2.6); float n = fbm(q + fbm(q * 1.4) * 1.3);
-        float heat = clamp(n * 1.7 - 0.35 + p.y * 1.4, 0.0, 1.3);
+        float heat = clamp(n * 1.7 - 0.35 + clamp(p.y, -0.2, 0.2) * 1.4, 0.0, 1.3);
         vec3 fire = vec3(1.5, 0.75, 0.22) * heat + vec3(1.0, 0.75, 0.3) * pow(heat, 4.0) * 0.6;
         return scene(uv + (n - 0.5) * 0.02) * vec3(0.55, 0.3, 0.25) + fire;""",
         // Light Burst

@@ -33,6 +33,8 @@
 # MediaPipe tasks: native code looks these classes up by name.
 -keep class com.google.mediapipe.** { *; }
 -keep class com.google.protobuf.** { *; }
+# Flogger, used by MediaPipe, finds its caller by class name on the stack and throws when it is renamed or merged.
+-keep class com.google.common.flogger.** { *; }
 -dontwarn com.google.mediapipe.**
 -dontwarn com.google.auto.value.**
 -dontwarn javax.lang.model.**
